@@ -22,8 +22,6 @@ if not exist "Heavy\usr\bin\make.exe" (echo ERROR: no Heavy\usr\bin\make.exe aft
 echo == copying resources ==
 if not exist ".\Heavy\usr\etc\linkers" mkdir ".\Heavy\usr\etc\linkers"
 
-copy /Y resources\daisy_makefile Heavy\usr\etc\daisy_makefile
-if errorlevel 1 (echo ERROR: copy daisy_makefile failed & exit /b 1)
 copy /Y .\resources\*.lds .\Heavy\usr\etc\linkers
 if errorlevel 1 (echo ERROR: copy .lds failed & exit /b 1)
 for %%F in (simple.json simple_touch.json terrarium.json versio.json hothouse.json) do (
