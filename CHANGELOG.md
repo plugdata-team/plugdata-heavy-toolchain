@@ -1,7 +1,7 @@
 CHANGELOG
 =====
 
-Next
+0.10.1
 -----
 
 * update pdvg
