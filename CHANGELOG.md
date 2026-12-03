@@ -1,6 +1,12 @@
 CHANGELOG
 =====
 
+Next
+-----
+
+* update pdvg
+* update hvcc to v0.18.0
+
 0.10.0
 -----
 
