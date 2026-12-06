@@ -7,7 +7,7 @@ jobs:
     name: MacOS Univeral
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
@@ -22,7 +22,7 @@ jobs:
           fi
 
       - name: Import Code-Signing Certificates
-        uses: figleafteam/import-codesign-certs@v2
+        uses: apple-actions/import-codesign-certs@v7
         if: ${{ steps.secret-check.outputs.available == 'true' }}
         with:
           p12-file-base64: ${{ secrets.APPLE_DEVELOPER_CERTIFICATE_P12_BASE64 }}
@@ -33,7 +33,7 @@ jobs:
         run: brew install dfu-util
 
       - name: Setup Python 3.12
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -52,8 +52,8 @@ jobs:
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: Heavy-MacOS-Universal
           path: ${{github.workspace}}/Heavy-MacOS-Universal.tar.xz
+          archive: false
 
   build-windows:
     name: Windows
@@ -62,12 +62,12 @@ jobs:
       - name: Install Packages
         run: choco install make archiver -y
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Setup Python 3.12
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -84,8 +84,8 @@ jobs:
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: Heavy-Win64
           path: ${{github.workspace}}/Heavy-Win64.tar.xz
+          archive: false
 
   build-linux:
     name: Linux-x64
@@ -95,14 +95,14 @@ jobs:
         run: sudo apt update && sudo apt install -y git binutils curl tar gzip xz-utils make patchelf libusb-dev build-essential rsync wget dfu-util
         #deps for build-anywhere:  csh gawk autoconf automake autotools-dev wget m4 flex bison texinfo unzip help2man meson gperf lzip libtool-bin patch ninja-build libstdc++6 libncurses5-dev
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
         env:
           PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
       - name: Setup Python 3.12
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -118,5 +118,5 @@ jobs:
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: Heavy-Linux-x64
           path: ${{github.workspace}}/Heavy-Linux-x64.tar.xz
+          archive: false
